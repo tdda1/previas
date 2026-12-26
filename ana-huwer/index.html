@@ -52,7 +52,7 @@ footer{padding:70px 20px calc(44px + env(safe-area-inset-bottom));font-size:16px
 .casas{padding-top:120px;display:grid;grid-template-columns:1fr 1.25fr;column-gap:7vw}.casas{grid-template-rows:auto auto 1fr}.casas svg{grid-column:2;grid-row:1/4;margin:0}.casas>:not(svg){grid-column:1}.mais500{font-size:clamp(150px,18vw,280px)}
 .fecho{align-self:end}footer{padding-left:clamp(24px,5vw,84px);padding-top:96px}
 }
-@keyframes volta{from{transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg))}to{transform:none}}@keyframes risca{from{transform:scaleX(0)}to{transform:none}}@keyframes ergue{from{clip-path:inset(100% 0 0)}to{clip-path:inset(-2% 0 0)}}
+.w{margin-right:.06em}@keyframes volta{from{transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r,0deg))}to{transform:none}}@keyframes risca{from{transform:scaleX(0)}to{transform:none}}@keyframes ergue{from{clip-path:inset(100% 0 0)}to{clip-path:inset(-2% 0 0)}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
 .links i{view-timeline:--f block}.links img:not(.livre){animation:volta linear both;animation-timeline:--f;animation-range:entry 0% cover 40%}
 .links i::after{transform-origin:0 0;animation:risca linear both;animation-timeline:--f;animation-range:entry 0% cover 32%}
@@ -105,7 +105,7 @@ h1 s{display:inline-block;text-decoration:none;white-space:pre;transform:transla
   requestAnimationFrame(q); setTimeout(acaba, 7000); addEventListener('pointerdown', acaba, { once: true });
 })();
 /* as palavras chegam fora do lugar e se alinham com a rolagem */
-window.palavras = h => { const t = h.textContent.trim().split(/\s+/); h.setAttribute('aria-label', t.join(' ')); h.textContent = ''; t.forEach((p, i) => { const s = document.createElement('span'); s.className = 'w'; s.ariaHidden = 'true'; s.textContent = p; s.style.cssText = `--x:${(i % 3) * 7}px;--y:${(i * 53 % 9 - 2) * 6}px;--r:${(i * 37 % 11 - 5) * 1.6}deg`; h.append(s, ' '); }); };
+window.palavras = h => { const t = h.textContent.trim().split(/\s+/); h.setAttribute('aria-label', t.join(' ')); h.textContent = ''; t.forEach((p, i) => { const s = document.createElement('span'); s.className = 'w'; s.ariaHidden = 'true'; s.textContent = p; s.style.cssText = `--x:0px;--y:${(i * 53 % 9 - 2) * 6}px;--r:${(i * 37 % 11 - 5) * 1.1}deg`; h.append(s, ' '); }); };
 document.querySelectorAll('[data-w]').forEach(palavras);
 /* 25 x 20 casinhas = 500, e mais uma: a proxima */
 { let d = ''; const c = i => `M${i % 25 * 16 + 2.5} ${(i / 25 | 0) * 17 + 7.6}l5.5-5 5.5 5v6.4h-11Z`; for (let i = 0; i < 500; i++) d += c(i); const p = document.querySelectorAll('.casas path'); p[0].setAttribute('d', d); p[1].setAttribute('d', c(500)); }
