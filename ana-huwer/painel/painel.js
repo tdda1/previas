@@ -25,7 +25,7 @@ let BASE = '', ORIG, PUB, D, abertoId = null;
 function le(html) {
   const d = new DOMParser().parseFromString(html, 'text/html'), t = (s, r = d) => limpo($(s, r)?.textContent), as = $$('.links li a', d), eu = (as.map(a => (a.getAttribute('href').match(/wa\.me\/(\d+)/) || [])[1]).find(Boolean)) || '', ig = (as.map(a => a.getAttribute('href').match(/^https:\/\/www\.instagram\.com\/([\w.]+)\/?$/)).find(Boolean) || [])[1] || '', lk = a => ({ msg: '', url: '', ...lePara(a.getAttribute('href'), eu, ig) });
   return { zap: bonito(eu), insta: '@' + ig, email: '', capa: { frase: t('.nome p') }, guiaT: t('.lugar h2'),
-    guia: as.map((a, i) => ({ id: 'g' + i, on: true, titulo: t('b', a), desc: t('span', a), foto: $('img', a)?.getAttribute('src') || '', ...lk(a) })),
+    guia: as.map((a, i) => ({ id: 'g' + i, on: true, titulo: t('b', a), desc: t('span', a), foto: $('img', a)?.getAttribute('src') || $('img', a)?.dataset.src || '', ...lk(a) })),
     hist: { titulo: t('.hist h2'), texto: t('.hist>p'), marcos: $$('.fio li', d).map((li, i) => ({ id: 'm' + i, on: true, titulo: t('span', li), texto: t('b', li) })) },
     lares: { numero: t('.mais500'), texto: t('.casas>h2') }, fim: { titulo: t('.fecho h2'), texto: t('.fecho p'), botao: t('.fecho a'), ...lk($('.fecho a', d)) }, fotos: {} };
 }
@@ -41,7 +41,7 @@ function aplica(d, e) {
   tx('.nome p', e.capa.frase); titulo('.lugar h2', e.guiaT);
   const G = q('.links'), gs = e.guia.filter(l => l.on && limpo(l.titulo)); ordena(G, gs, 'g', () => true);
   gs.forEach((l, i) => { const x = G.children[i], a = $('a', x), im = $('img', a), b = $('b', a), sp = $('span', a), u = destino(l); if (/^n/.test(l.id)) x.className = ''; x.classList.toggle('grande', !i); x.classList.toggle('video', ehVideo(u)); if (limpo(b.textContent) !== limpo(l.titulo)) b.textContent = limpo(l.titulo); if (limpo(sp.textContent) !== limpo(l.desc)) sp.textContent = limpo(l.desc); some(sp, !limpo(l.desc)); u ? a.setAttribute('href', u) : a.removeAttribute('href');
-    if ((im.getAttribute('src') || '') !== l.foto) l.foto ? im.src = l.foto : im.removeAttribute('src'); im.classList.toggle('livre', /^data:/.test(l.foto)); });
+    delete im.dataset.src; if ((im.getAttribute('src') || '') !== l.foto) l.foto ? im.src = l.foto : im.removeAttribute('src'); im.classList.toggle('livre', /^data:/.test(l.foto)); });
   some(q('.lugar'), !gs.length);
   titulo('.hist h2', e.hist.titulo); tx('.hist>p', e.hist.texto); const ms = e.hist.marcos.filter(m => m.on && limpo(m.texto)); ordena(q('.fio'), ms, 'm', () => true); ms.forEach((m, i) => { const x = q('.fio').children[i], b = $('b', x), p = $('span', x); if (limpo(b.textContent) !== limpo(m.texto)) b.textContent = limpo(m.texto); if (limpo(p.textContent) !== limpo(m.titulo)) p.textContent = limpo(m.titulo); }); some(q('.fio'), !ms.length);
   tx('.mais500', e.lares.numero); titulo('.casas>h2', e.lares.texto);
