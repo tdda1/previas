@@ -56,7 +56,7 @@ function aplica(d, e) {
   titulo('.fecho h2', e.fim.titulo); tx('.fecho p', e.fim.texto); elo('.fecho a', e.fim);
   for (const [k, s] of Object.entries(FOTOS)) { const f = e.fotos[k]; if (f) $$(s, d).forEach(im => { delete im.dataset.src; if (im.getAttribute('src') !== f) im.src = f; }); }
 }
-const FOTOS = { capa: '.abre img', cena: '.ela img', praia: '.praia img', sol: '.fecho img' };
+const FOTOS = { capa: '.abre img', cena: '.ela img', praia: '.praia img' };
 
 /* ---- previa */
 const fr = $('#previa iframe'); let forma = '', pronta = false, ped;
@@ -86,7 +86,7 @@ function leva(l, muda, foco) {
     if (l.para === 'insta' || l.para === 'perfil') ex.append(campo('Seu Instagram', D, 'insta', { cru: 1, dica: 'vale para todos os links', muda })); if (l.para === 'site') { const d = el('p', { className: 'dica erro' }), s = () => { d.hidden = !!site(l.url); d.textContent = 'Cole o endereço completo, como www.seusite.com.br'; }; ex.append(campo('Endereço', l, 'url', { teclado: 'url', cru: 1, max: 400, ex: 'Cole aqui', muda: () => { s(); muda(); } }), d); s(); } };
   sel.onchange = () => { l.para = sel.value; pinta(); muda(); guarda(); }; pinta(); cx.append(el('label', { className: 'c' }, 'Quando a pessoa tocar, abre', sel), ex); return cx;
 }
-const FT0 = { capa: '../img/abre.webp', cena: '../img/cena.webp', praia: '../img/praia.webp', sol: '../img/sol.webp' }, ftSrc = k => D.fotos[k] || (window.FOTOS0 || FT0)[k];
+const FT0 = { capa: '../img/abre.webp', cena: '../img/cena.webp', praia: '../img/praia.webp' }, ftSrc = k => D.fotos[k] || (window.FOTOS0 || FT0)[k];
 const abreFoto = async (a, lado, minimo) => { const b = await createImageBitmap(a, { imageOrientation: 'from-image' }); if (Math.min(b.width, b.height) < minimo) avisa('Foto pequena: pode ficar borrada. Prefira a original, tirada da galeria.'); const s = Math.min(1, lado / Math.max(b.width, b.height)), c = el('canvas', { width: Math.round(b.width * s), height: Math.round(b.height * s) }); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .87); };
 function troca(rotulo, atual, poe, foco, lado, minimo, cl) {
   const im = el('img', { alt: 'Imagem atual', className: cl || '' }), i = el('input', { type: 'file', accept: 'image/*', ariaLabel: rotulo }), v = () => { const u = atual(); im.hidden = !u; if (u) im.src = u; };
@@ -137,7 +137,7 @@ function monta() {
       simples('A mentoria', () => ['f1', 'f2', 'f3', 'f4'].map(k => limpo(D.temas[k])).filter(Boolean).join(', '), () => [...['Primeira', 'Segunda', 'Terceira', 'Quarta'].map((n, i) => campo(n + ' palavra', D.temas, 'f' + (i + 1), { max: 14, foco: '.falas' })), area('Texto', D.temas, 'e1', 220, '.espaco'), area('Quando volta', D.temas, 'e2', 120, '.espaco')], '.falas'),
       simples('Encontros', () => limpo(D.praia.titulo), () => [foto('praia', '.praia'), campo('Título', D.praia, 'titulo', { max: 40, foco: '.praia' }), area('Texto', D.praia, 'texto', 120, '.praia'), campo('Texto do link', D.praia, 'botao', { max: 30, foco: '.praia' }), leva(D.praia, () => {})], '.praia'),
       simples('Livro', () => limpo(D.livro.titulo), () => [campo('Título', D.livro, 'titulo', { max: 40, foco: '.livro' }), area('Texto', D.livro, 'texto', 120, '.livro')], '.livro'),
-      simples('Final da página', () => limpo(D.fim.titulo), () => [foto('sol', '.fecho'), area('Frase', D.fim, 'titulo', 110, '.fecho'), campo('Embaixo da frase', D.fim, 'texto', { max: 40, foco: '.fecho' }), campo('Texto do link', D.fim, 'botao', { max: 36, foco: '.fecho' }), leva(D.fim, () => {})], '.fecho')),
+      simples('Final da página', () => limpo(D.fim.titulo), () => [area('Frase', D.fim, 'titulo', 110, '.fecho'), campo('Embaixo da frase', D.fim, 'texto', { max: 40, foco: '.fecho' }), campo('Texto do link', D.fim, 'botao', { max: 36, foco: '.fecho' }), leva(D.fim, () => {})], '.fecho')),
     el('p', { className: 'rodape', hidden: true }, el('button', { type: 'button', className: 'linha', textContent: 'Descartar mudanças', onclick: () => { const antes = copia(D); D = copia(PUB); abertoId = null; monta(); guarda(); avisa('Mudanças descartadas.', 'Desfazer', () => { D = antes; monta(); guarda(); }); } })));
   estado();
 }
