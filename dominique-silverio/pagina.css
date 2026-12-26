@@ -43,6 +43,9 @@ h2{font-size:clamp(50px,6.6vw,116px);line-height:.98;text-wrap:balance}
 .js .cena{opacity:0;transform:translate3d(26px,0,0);transition:opacity 1s .12s,transform 1.2s .12s var(--sai)}
 .js .links li.on .t,.js .links li.on .cena{opacity:1;transform:none}
 img.livre{object-fit:cover;object-position:50% 20%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,#0000);mask-image:radial-gradient(closest-side,#000 55%,#0000)}
+
+.links .video a{grid-template-columns:minmax(0,1fr) 54%}.video .cena img{height:104%}
+.video .cena::after{content:'';position:absolute;right:6%;bottom:34%;width:clamp(34px,3.2vw,48px);aspect-ratio:26/30;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M2 2.5 24 15 2 27.5Z' fill='none' stroke='%231c1e1a' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .cena img.livre{width:100%;object-fit:cover;object-position:50% 20%}
 
 /* as duas areas: a luz da janela atravessa as palavras */
