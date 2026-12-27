@@ -104,7 +104,7 @@ const tema = $('#tema'), furo = $('#tema .furo');
 const pintaTema = () => { const e = raiz.dataset.tema === 'escuro'; tema.setAttribute('aria-label', e ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'); $('meta[name=theme-color]').content = e ? '#0b1a31' : '#f5ede4'; furo.setAttribute('cx', e ? 16.5 : 30); furo.setAttribute('cy', e ? 10 : -4); $('#tema circle:not(.furo)').setAttribute('r', e ? 8.5 : 5); };
 tema.addEventListener('click', () => { raiz.dataset.tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'; pintaTema(); try { localStorage.setItem('tema', raiz.dataset.tema); } catch (e) {} });
 pintaTema();
-let ult = 0; addEventListener('scroll', () => { const y = scrollY; topo.classList.toggle('solto', y > innerHeight * .82); if (Math.abs(y - ult) > 7) { topo.classList.toggle('some', y > ult && y > innerHeight * .5); ult = y; } }, { passive: true });
+let ult = 0; addEventListener('scroll', () => { const y = scrollY; topo.classList.toggle('solto', y > 24); if (Math.abs(y - ult) > 7) { topo.classList.toggle('some', y > ult && y > 24); ult = y; } }, { passive: true });
 
 const acerta = () => { mede(); fios(); };
 let lg = 0; addEventListener('resize', () => { mede(); if (innerWidth !== lg) { lg = innerWidth; fios(); escreve(); } });
