@@ -261,6 +261,8 @@ section>*:not(.fio){position:relative;z-index:1}
 @media (max-height:520px) and (orientation:landscape){.f1,.f3,.fachada{max-width:78vw}.f2{width:62vw;margin:0 0 0 auto!important}.tela .fio{display:none}}
 @media (max-width:379px){.est .nome{font-size:16px}.txt h1{font-size:33px}}
 @media (max-width:339px){.est .nome{font-size:14.5px}.est{padding-right:14px;gap:0 10px}}
+/* a linha passa atras dela: a silhueta recorta o traco */
+#fio{-webkit-mask:linear-gradient(#000 0 0),url(assets/gabriela.webp) var(--pl) var(--pt)/auto var(--ph) no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),url(assets/gabriela.webp) var(--pl) var(--pt)/auto var(--ph) no-repeat;mask-composite:exclude}
 /* ---------- tela de carregamento: o nome se escreve com a linha da pagina e vai para o topo ---------- */
 #carga{display:none}.carregando #carga{display:block;position:fixed;inset:0;z-index:60;touch-action:none}
 #carga .pano{position:absolute;inset:0;background:var(--fundo)}
