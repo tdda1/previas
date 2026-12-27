@@ -117,6 +117,10 @@ const poe = i => { if (i.dataset.src) { i.src = i.dataset.src; i.removeAttribute
 const perto = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { poe(e.target); perto.unobserve(e.target); } }), { rootMargin: '900px 0px' });
 $$('img[data-src]').forEach(i => perto.observe(i));
 addEventListener('load', () => setTimeout(() => $$('img[data-src]').forEach(poe), 2600));
+// os dois pesos de letra que so aparecem abaixo da abertura chegam na primeira rolagem ou no descanso
+let pesos = 0;
+const letras = () => { if (pesos++) return; Promise.all([['Kod', 'kodchasan-500', '500'], ['Liv', 'livvic-600', '600']].map(([f, a, w]) => new FontFace(f, `url(assets/${a}.woff2) format("woff2")`, { weight: w }).load())).then(l => { l.forEach(x => document.fonts.add(x)); acerta(); }).catch(() => {}); };
+addEventListener('scroll', letras, { once: true, passive: true }); addEventListener('load', () => setTimeout(letras, 2600));
 
 /* ---------- movimento: cada parte entra uma vez, a rolagem fica livre ---------- */
 (window.__carga || Promise.resolve()).then(() => raiz.classList.add('pronta'));
